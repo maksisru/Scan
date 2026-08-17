@@ -1,0 +1,43 @@
+[project]
+name = "futures-spreads-api"
+version = "0.1.0"
+description = "REST API for USDT perpetual futures spreads across Bybit, Binance, MEXC, Gate.io, KuCoin, BingX, Bitget"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["futures", "spreads", "arbitrage", "bybit", "binance", "mexc", "gate", "fastapi"]
+dependencies = [
+    "aiohttp>=3.9.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "uvicorn[standard]>=0.32.0",
+    "uvloop>=0.19.0; sys_platform != \"win32\"",
+    "asyncpg>=0.29.0",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spreads"]
